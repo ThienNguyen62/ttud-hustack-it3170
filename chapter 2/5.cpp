@@ -155,21 +155,84 @@ xe xuất phát và quay về kho
 không bắt buộc dùng tất cả xe
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+khi gặp vấn đề n rất nhỏ
+khoảng 10-20 nhưng yêu cầu tìm phương án tối ưu nhất trong rất nhiều
+caachs sắp xếp ,hãy nghĩ đến
 */
+// dùng backtracking và quay lui
+#include<bits/stdc++.h>
+using namespace std;
+
+int n,K,Q;
+int d[13];
+int c[13][13];
+
+bool visited[13];
+int ans =INT_MAX;
+
+void Try (int truck, int last,int load, int cnt,int cost)
+{
+    // 1 cắt nhánh không thể tốt hơn đáp án
+    if (cost >= ans)
+    {
+        return;
+    }
+    // 2 đã phục vụ hết khách hàng
+    if (cnt == n)
+    {
+        ans =min (ans,cost +c[last][0]);
+        return;
+    }
+    // 3 thử đi đến từng khách hàng
+    for (int i =1;i<= n;i ++)
+    {
+        if (!visited[i] && load +d[i] <= Q)
+        {
+            visited[i] = true;
+            Try (truck,i,load+d[i],cnt+1,cost+c[last][i]);
+            visited[i]= false;
+        }
+    }
+    // 4 quay về kho sử dụng xe tiếp theo
+    if (last != 0 && truck <K)
+    {
+        Try(truck +1, 0 ,0,cnt, cost + c[last][0]);
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    cin >> n >> K >> Q;
+
+    for (int i = 1; i <= n; i++)
+        cin >> d[i];
+
+    for (int i = 0; i <= n; i++)
+        for (int j = 0; j <= n; j++)
+            cin >> c[i][j];
+
+    Try(1, 0, 0, 0, 0);
+
+    cout << (ans == INT_MAX ? -1 : ans);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
