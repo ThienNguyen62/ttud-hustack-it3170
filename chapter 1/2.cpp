@@ -1,5 +1,5 @@
 /*
- Simulation Stack
+Simulation Stack
 Trung bình
 STACK
 Perform a sequence of operations over a stack, each element is an integer:

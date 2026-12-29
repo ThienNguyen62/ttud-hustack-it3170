@@ -117,3 +117,65 @@ min_greater 1 là 2
 min_greater_equal 6 nhỏ nhất >=6 là 9
 min_greater_equal 8 là 9
 */
+
+
+
+
+
+
+/* dùng vét cạn
+lưu các phần tử vào tập lợp, lấy số nhỏ nhất thỏa mãn điều kiện
+thêm sau khi kiểm tra số đó chưa tồn tại
+xóa phần tử nếu tìm thấy*/
+
+
+/*
+#include<bits/stdc++.h>
+using namespace std;
+int main(){
+    int n,v;
+    cin>>n;
+    vector<int> a(n);
+    for ( int i =0;i<n;i++)
+    {
+    cin>>x;
+    }
+    string op;
+    while(cin>>op && op != #)
+    {
+    cin>>v;
+    if (op=="insert")
+    {
+       if(find(a.begin(),a.end(),v)==a.end())
+           a.push_back(v);}}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

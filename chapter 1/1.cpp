@@ -47,3 +47,30 @@ int main() {
 }
 // input 9999999999999999997 9999999999999999998
 // output 19999999999999999995
+
+
+
+/*
+phương pháp vét cạn
+#include <bits/stdc++.h>
+using namespace std;
+int main ()
+{
+unsigned long long a,b;
+cin>> a>>b;
+cout<< a+b;
+}
+
+
+
+bộ test case
+0 0 -> min value
+2147483647 1 -> tràn int
+9223372036854775807 1 -> tràn long long
+10000000000000000000 10000000000000000000 tràn cả unsigned long long
+
+chiến thuật
+nếu chưa biết xử lí số lớn, dùng long long để giải các testcase vừa và nhỏ
+
+
+*/

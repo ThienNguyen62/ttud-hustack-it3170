@@ -111,4 +111,22 @@ int main() {
 }
 
 }
+
+
+
+
+
+
+
+khung dư duy cần thuộc
+ans = giá trị khởi tạo;
+for ( duyệt qua các ứng viên)
+{
+ if( thỏa mãn đề bài){
+    if ( tốt hơn đáp án cũ)
+    {
+    cập nhật đáp án;
+    }
+}
+}
 */
