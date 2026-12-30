@@ -60,7 +60,7 @@ int main() {
         cin >> left >> right;
         left += n;
         right += n + 1;
-        int minimum = numeric_limits<int>::max();
+        int minimum = INT_MAX;
         // nút chẵn con trái, nút lẻ con phải
         while (left < right) {
             // kiểm tra biên trái 

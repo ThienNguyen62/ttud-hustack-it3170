@@ -39,53 +39,50 @@ Lệnh update i v gán phần tử thứ i bằng v. Lệnh get-max i j in giá 
 lớn nhất từ vị trí i đến j, tính cả hai đầu đoạn.
 */
 
-#include <algorithm>
-#include <iostream>
-#include <limits>
-#include <string>
-#include <vector>
+#include<bits/stdc++.h>
+using namespace std;
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
     int n;
-    std::cin >> n;
-    std::vector<int> tree(2 * n);
+    cin >> n;
+    vector<int> tree(2 * n);
     for (int i = 0; i < n; ++i) {
-        std::cin >> tree[n + i];
+        cin >> tree[n + i];
     }
     for (int node = n - 1; node > 0; --node) {
-        tree[node] = std::max(tree[2 * node], tree[2 * node + 1]);
+        tree[node] = max(tree[2 * node], tree[2 * node + 1]);
     }
 
     int actions;
-    std::cin >> actions;
+    cin >> actions;
     for (int action = 0; action < actions; ++action) {
-        std::string operation;
+        string operation;
         int i, value;
-        std::cin >> operation >> i >> value;
+        cin >> operation >> i >> value;
         if (operation == "update") {
             int node = n + i - 1;
             tree[node] = value;
             for (node /= 2; node > 0; node /= 2) {
-                tree[node] = std::max(tree[2 * node], tree[2 * node + 1]);
+                tree[node] = max(tree[2 * node], tree[2 * node + 1]);
             }
         } else if (operation == "get-max") {
             int left = n + i - 1;
             int right = n + value;
-            int maximum = std::numeric_limits<int>::lowest();
+            int maximum = INT_MIN;
             while (left < right) {
                 if (left % 2 == 1) {
-                    maximum = std::max(maximum, tree[left++]);
+                    maximum = max(maximum, tree[left++]);
                 }
                 if (right % 2 == 1) {
-                    maximum = std::max(maximum, tree[--right]);
+                    maximum = max(maximum, tree[--right]);
                 }
                 left /= 2;
                 right /= 2;
             }
-            std::cout << maximum << '\n';
+            cout << maximum << '\n';
         }
     }
 }

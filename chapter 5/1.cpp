@@ -23,5 +23,16 @@ Input
 8 9
 9 7
 Output
-4  3*/
+4  3
+*/
+
+/*
+đồ thị vô hướng gồm các đỉnh và các cạnh kết nối những đỉnh đó
+cạnh cầu là cạnh mà khi xóa nó, số thành phần liên thông đồ thì tăng lên
+đỉnh khớp là đỉnh mà khi xóa nó cùng tất cả các cạnh nối với nó, số thành phần liên thông tăng lên
+
+
+
+*/
+
                    
