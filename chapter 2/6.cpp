@@ -28,47 +28,47 @@ Output
 6
 */
 
-/*
+/* RMQ TRUY VẤN GIÁ TRỊ NHỎ NHẤT TRONG MỘT ĐOẠN CỦA MẢNG
 Đọc dãy n số và m truy vấn đoạn [i, j], đánh số từ 0.
 Với mỗi truy vấn, lấy giá trị nhỏ nhất trong đoạn. In một số duy nhất
 là tổng các giá trị nhỏ nhất của tất cả truy vấn.
 */
 
-#include <algorithm>
-#include <iostream>
-#include <limits>
-#include <vector>
+#include<bits/stdc++.h>
+using namespace std;
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
     int n;
-    std::cin >> n;
-    std::vector<int> tree(2 * n);
+    cin >> n;
+    vector<int> tree(2 * n);
     for (int i = 0; i < n; ++i) {
-        std::cin >> tree[n + i];
+        cin >> tree[n + i];
     }
+    // tính các nút cha
     for (int node = n - 1; node > 0; --node) {
-        tree[node] = std::min(tree[2 * node], tree[2 * node + 1]);
+        tree[node] = min(tree[2 * node], tree[2 * node + 1]);
     }
 
     int queries;
-    std::cin >> queries;
+    cin >> queries;
     long long total = 0;
     for (int query = 0; query < queries; ++query) {
         int left, right;
-        std::cin >> left >> right;
+        cin >> left >> right;
         left += n;
         right += n + 1;
-        int minimum = std::numeric_limits<int>::max();
+        int minimum = numeric_limits<int>::max();
         // nút chẵn con trái, nút lẻ con phải
         while (left < right) {
+            // kiểm tra biên trái 
             if (left % 2 == 1) {
-                minimum = std::min(minimum, tree[left++]);
+                minimum = min(minimum, tree[left++]);
             }
             if (right % 2 == 1) {
-                minimum = std::min(minimum, tree[--right]);
+                minimum = min(minimum, tree[--right]);
             }
             left /= 2;
             right /= 2;
@@ -112,3 +112,34 @@ cha = [i/2]
 
 
 */
+// dung brute force
+#include<bits/stdc++.h>
+using namespace std;
+int main ()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    cin>>n;
+    vector <int> a(n);
+    for (int i =0;i<n;i++)
+    {
+        cin>>a[i];
+    }
+    int m;
+    cin>>m;
+    long long total =0;
+    while (m--) // sau mỗi lần kiểm tra điều kiện thì giảm m đi một
+    {
+        int left,right;
+        cin>>left>>right;
+        int minimum = INT_MAX;
+        for (int k =left; k<= right;k++)
+        {
+            minimum = min(minimum, a[k]);
+        }
+        total += minimum;
+    }
+    cout<< total;
+    return 0;
+}
